@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FORMACIÓN INTEGRAL | Cursos Prácticos en Cartagena</title>
+    <meta name="description" content="Aprende habilidades prácticas en solo un día en Cartagena, Bolívar. Cursos presenciales con FORMACIÓN INTEGRAL. Separa tu cupo con solo $19.990.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-blue: #0A1F44;
+            --nequi-green: #26C065;
+            --nequi-dark: #1b8e4a;
+            --accent-orange: #FF8C00;
+            --bg-light: #F4F7F6;
+            --text-dark: #333333;
+            --white: #FFFFFF;
+            --danger-red: #D32F2F;
+            --wa-green: #25D366;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; scroll-behavior: smooth; }
+        body { color: var(--text-dark); background-color: var(--white); line-height: 1.6; overflow-x: hidden; }
+        
+        /* Promo Banner & Timer */
+        .promo-banner { background-color: var(--danger-red); color: var(--white); text-align: center; padding: 12px 10px; font-size: 1rem; font-weight: 700; position: sticky; top: 0; z-index: 1001; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+        .timer-box { background: var(--white); color: var(--danger-red); padding: 4px 12px; border-radius: 5px; font-family: monospace; font-size: 1.3rem; letter-spacing: 2px; }
+
+        /* Typography & Globals */
+        h1, h2, h3 { color: var(--primary-blue); font-weight: 700; }
+        h2 { font-size: 2.2rem; text-align: center; margin-bottom: 2rem; }
+        .highlight { color: var(--nequi-green); }
+        section { padding: 80px 5%; }
+        .bg-light { background-color: var(--bg-light); }
+        .text-center { text-align: center; }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: all 0.3s ease; cursor: pointer; text-align: center; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .btn-green { background-color: var(--nequi-green); color: var(--white); }
+        .btn-green:hover { background-color: var(--nequi-dark); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(38, 192, 101, 0.4); }
+        .btn-outline { border: 2px solid var(--white); color: var(--white); background: transparent; }
+        .btn-outline:hover { background-color: var(--white); color: var(--primary-blue); transform: translateY(-3px); }
+        .btn-orange { background-color: var(--accent-orange); color: var(--white); width: 100%; margin-top: 15px; font-size: 1.1rem; }
+        .btn-orange:hover { background-color: #e07b00; transform: translateY(-3px); box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4); }
+
+        /* Navbar */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; background-color: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo-container { display: flex; align-items: center; gap: 15px; }
+        .logo-img { height: 50px; width: auto; object-fit: contain; }
+        .brand-name { font-size: 1.5rem; font-weight: 900; color: var(--primary-blue); letter-spacing: -0.5px; }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--nequi-green); }
+        .menu-toggle { display: none; font-size: 1.8rem; cursor: pointer; color: var(--primary-blue); }
+
+        /* Hero Section */
+        .hero { display: flex; align-items: center; justify-content: space-between; padding: 60px 5%; background-color: var(--primary-blue); color: var(--white); position: relative; overflow: hidden; }
+        .hero-content { flex: 1; padding-right: 50px; z-index: 2; }
+        .hero h1 { color: var(--white); font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero-price-tag { background: linear-gradient(135deg, var(--accent-orange), #ff5e00); display: inline-block; padding: 10px 20px; border-radius: 30px; font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(255, 140, 0, 0.4); }
+        .hero-buttons { display: flex; gap: 15px; margin-top: 30px; }
+        
+        /* Video Styling */
+        .hero-media { flex: 1; text-align: center; z-index: 2; }
+        .promo-video { width: 100%; max-width: 320px; border-radius: 15px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); border: 4px solid var(--nequi-green); background-color: #000; cursor: pointer; }
+        .video-caption { font-size: 0.9rem; margin-top: 10px; font-weight: 600; color: var(--nequi-green); }
+        
+        /* Badges */
+        .badges-container { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+        .badge { background: rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 20px; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,0.2); }
+        .badge i { color: var(--nequi-green); }
+
+        /* Courses Grid - Actualizado para Imágenes */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+        .card { background: var(--white); border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); text-align: left; transition: transform 0.3s; border-bottom: 6px solid var(--primary-blue); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-8px); border-bottom-color: var(--nequi-green); }
+        .card-img { width: 100%; height: 240px; object-fit: cover; }
+        .card-body { padding: 30px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-header { text-align: center; margin-bottom: 20px; }
+        .card-header h3 { font-size: 1.8rem; margin-top: 5px; }
+        
+        .course-content { font-size: 1rem; margin-bottom: 25px; flex-grow: 1; }
+        .course-content p { margin-bottom: 15px; line-height: 1.8; }
+        
+        .price-box { background: var(--bg-light); border-radius: 10px; padding: 20px; text-align: center; border: 2px dashed var(--accent-orange); margin-bottom: 20px; }
+        .price-box .total { font-size: 1.1rem; color: #666; text-decoration: line-through; }
+        .price-box .reserve { font-size: 1.4rem; font-weight: 900; color: var(--danger-red); margin-top: 5px; }
+        
+        /* Steps to Enroll */
+        .steps-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; margin-top: 50px; }
+        .step-box { background: var(--white); border-radius: 15px; padding: 30px 20px; text-align: center; position: relative; box-shadow: 0 5px 20px rgba(0,0,0,0.05); transition: transform 0.3s; }
+        .step-box:hover { transform: translateY(-5px); }
+        .step-number { background: var(--primary-blue); color: var(--white); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; position: absolute; top: -25px; left: 50%; transform: translateX(-50%); border: 4px solid var(--bg-light); }
+        .step-box.highlight-step { border: 2px solid var(--nequi-green); background: #f0fdf4; }
+        .step-box.highlight-step .step-number { background: var(--nequi-green); }
+        .number-block { display: block; font-size: 1.5rem; font-weight: 900; color: var(--primary-blue); background: var(--bg-light); padding: 10px; border-radius: 8px; margin: 15px 0 5px; letter-spacing: 1px;}
+        
+        /* Floating WhatsApp Button */
+        .float-wa { position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background-color: var(--wa-green); color: #FFF; border-radius: 50px; text-align: center; font-size: 35px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); z-index: 1000; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.3s; }
+        .float-wa:hover { transform: scale(1.1); }
+
+        /* Social Proof Toast Popup */
+        .toast { visibility: hidden; min-width: 280px; background-color: var(--primary-blue); color: #fff; text-align: left; border-radius: 8px; padding: 15px; position: fixed; z-index: 1000; left: 30px; bottom: 30px; font-size: 0.9rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 15px; transform: translateY(100px); opacity: 0; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); border-left: 5px solid var(--nequi-green); }
+        .toast.show { visibility: visible; transform: translateY(0); opacity: 1; }
+        .toast i { font-size: 1.5rem; color: var(--nequi-green); }
+
+        /* FAQ */
+        details { background: var(--white); margin-bottom: 15px; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        summary { padding: 20px; font-weight: 700; cursor: pointer; background: var(--bg-light); outline: none; list-style: none; position: relative; color: var(--primary-blue); }
+        summary::after { content: '\f107'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; right: 20px; transition: 0.3s; }
+        details[open] summary::after { transform: rotate(180deg); }
+        .faq-content { padding: 20px; border-top: 1px solid #eee; }
+
+        /* Footer */
+        footer { background-color: #061228; color: var(--white); padding: 50px 5% 30px; text-align: center; }
+        footer hr { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 30px 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; text-align: left; margin-bottom: 30px; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 40px; }
+            .hero-content { padding-right: 0; margin-bottom: 40px; }
+            .badges-container { justify-content: center; }
+            .hero-buttons { justify-content: center; flex-wrap: wrap; }
+            .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--white); padding: 20px; box-shadow: 0 5px 10px rgba(0,0,0,0.1); z-index: 1000; border-top: 1px solid #eee; }
+            .nav-links.active { display: flex; }
+            .menu-toggle { display: block; }
+            .toast { left: 50%; transform: translateX(-50%) translateY(100px); bottom: 20px; width: 90%; }
+            .toast.show { transform: translateX(-50%) translateY(0); }
+            .float-wa { bottom: 90px; right: 20px; width: 55px; height: 55px; font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="promo-banner">
+        <span>⚡ ¡OFERTA FLASH! Separa tu cupo HOY con solo <strong>$19.990</strong>. Termina en:</span>
+        <div class="timer-box" id="countdown">30:00</div>
+    </div>
+
+    <nav>
+        <div class="logo-container">
+            <img src="logo.jpg" alt="Logo Formación Integral" class="logo-img" onerror="this.style.display='none'">
+            <span class="brand-name">FORMACIÓN INTEGRAL</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu"><i class="fa-solid fa-bars"></i></div>
+        <div class="nav-links" id="nav-links">
+            <a href="#cursos">Cursos</a>
+            <a href="#beneficios">Beneficios</a>
+            <a href="#inscripcion">Cómo Inscribirse</a>
+            <a href="#faq">FAQ</a>
+            <a href="#inscripcion" class="btn btn-green" style="padding: 10px 20px;">Separar Cupo</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Capacítate en 1 solo día en Cartagena y mejora tu perfil.</h1>
+            <div class="hero-price-tag">Valor Total: $99.990 COP</div>
+            <p style="font-size: 1.1rem; margin-bottom: 20px;">Cursos presenciales en <strong>Cartagena, Bolívar</strong>. 100% prácticos y directos al grano. No necesitas meses para aprender una habilidad útil con salida laboral.</p>
+            
+            <div class="badges-container">
+                <div class="badge"><i class="fa-solid fa-location-dot"></i> Presencial en Cartagena</div>
+                <div class="badge"><i class="fa-solid fa-users"></i> Máx. 15 personas</div>
+                <div class="badge"><i class="fa-solid fa-clock"></i> Aprendes en 1 día</div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#cursos" class="btn btn-green">Ver Temarios</a>
+                <a href="#inscripcion" class="btn btn-outline">¿Cómo me inscribo?</a>
+            </div>
+        </div>
+        <div class="hero-media">
+            <video src="FORMACIONINTEGRAL.mp4" class="promo-video" controls playsinline poster="logo.jpg">
+                Tu navegador no soporta la reproducción de video.
+            </video>
+            <p class="video-caption"><i class="fa-solid fa-circle-play"></i> Dale Play al video para conocer más.</p>
+        </div>
+    </header>
+
+    <section id="cursos" class="bg-light">
+        <div class="text-center" style="max-width: 800px; margin: 0 auto 50px;">
+            <h2>Elige tu curso práctico presencial</h2>
+            <p>Atención personalizada garantizada. Solo habilitamos <strong>15 cupos por jornada</strong> en Cartagena para asegurar que todos practiquen y aprendan correctamente.</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=600&q=80" alt="Curso de Primeros Auxilios" class="card-img">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Primeros Auxilios</h3>
+                    </div>
+                    <div class="course-content">
+                        <p><strong>🩺 ¿QUÉ APRENDERÁS EN EL CURSO?</strong><br>Durante la capacitación aprenderás:</p>
+                        <p>
+                            ✅ Atención inmediata en emergencias<br>
+                            ✅ Manejo de heridas y hemorragias<br>
+                            ✅ Cómo actuar en desmayos<br>
+                            ✅ Introducción a RCP<br>
+                            ✅ Manejo básico de situaciones de riesgo<br>
+                            ✅ Qué hacer mientras llega ayuda médica
+                        </p>
+                        <p>🎭 Además realizamos <strong>prácticas reales</strong> para que puedas aprender de forma dinámica.</p>
+                        <p>🎁 <strong>Incluye PDF</strong> instructivo de apoyo.</p>
+                    </div>
+                    <div class="price-box">
+                        <div class="total">Valor Total: $99.990</div>
+                        <div class="reserve">¡Separa hoy con solo $19.990!</div>
+                        </div>
+                    <a href="#inscripcion" class="btn btn-orange">Quiero apartar mi cupo</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=600&q=80" alt="Curso Técnico en Refrigeración" class="card-img">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Técnico en Refrigeración</h3>
+                    </div>
+                    <div class="course-content">
+                        <p><strong>❄️ ¿QUÉ APRENDERÁS EN EL CURSO?</strong><br>Durante la capacitación aprenderás:</p>
+                        <p>
+                            ✅ Principios básicos de refrigeración<br>
+                            ✅ Uso adecuado de herramientas de medición<br>
+                            ✅ Diagnóstico de fallas comunes<br>
+                            ✅ Carga de gas refrigerante básico<br>
+                            ✅ Mantenimiento preventivo de equipos<br>
+                            ✅ Normas de seguridad en el trabajo
+                        </p>
+                        <p>🎭 Además realizamos <strong>prácticas reales con equipos</strong> para que aprendas de forma dinámica.</p>
+                        <p>🎁 <strong>Incluye PDF</strong> instructivo de apoyo.</p>
+                    </div>
+                    <div class="price-box">
+                        <div class="total">Valor Total: $99.990</div>
+                        <div class="reserve">¡Separa hoy con solo $19.990!</div>
+                    </div>
+                    <a href="#inscripcion" class="btn btn-orange">Quiero apartar mi cupo</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Curso Sistema POS" class="card-img">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Sistema POS y Caja</h3>
+                    </div>
+                    <div class="course-content">
+                        <p><strong>💻 ¿QUÉ APRENDERÁS EN EL CURSO?</strong><br>Durante la capacitación aprenderás:</p>
+                        <p>
+                            ✅ Apertura, manejo y cuadre de caja<br>
+                            ✅ Facturación rápida y registro de ventas<br>
+                            ✅ Control de inventario y stock básico<br>
+                            ✅ Manejo de datáfono y múltiples medios de pago<br>
+                            ✅ Solución a errores comunes en el sistema<br>
+                            ✅ Atención ágil en el punto de pago
+                        </p>
+                        <p>🎭 Además realizamos <strong>prácticas reales simulando un punto de venta</strong>.</p>
+                        <p>🎁 <strong>Incluye PDF</strong> instructivo de apoyo.</p>
+                    </div>
+                    <div class="price-box">
+                        <div class="total">Valor Total: $99.990</div>
+                        <div class="reserve">¡Separa hoy con solo $19.990!</div>
+                    </div>
+                    <a href="#inscripcion" class="btn btn-orange">Quiero apartar mi cupo</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=600&q=80" alt="Curso Atención al Cliente" class="card-img">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Atención al Cliente</h3>
+                    </div>
+                                        <img src="image_0.png" alt="Equipo de Call Center de Atención al Cliente" style="width: 100%; border-radius: 8px; margin-bottom: 15px;">
+                    <div class="course-content">
+                        <p><strong>🤝 ¿QUÉ APRENDERÁS EN EL CURSO?</strong><br>Durante la capacitación aprenderás:</p>
+                        <p>
+                            ✅ Técnicas de comunicación asertiva<br>
+                            ✅ Manejo de clientes difíciles y quejas<br>
+                            ✅ Protocolos de saludo y despedida<br>
+                            ✅ Lenguaje corporal y empatía<br>
+                            ✅ Estrategias de fidelización rápida<br>
+                            ✅ Cierre de ventas y servicio post-venta básico
+                        </p>
+                        <p>🎭 Además realizamos <strong>prácticas reales con juegos de rol (Roleplay)</strong>.</p>
+                        <p>🎁 <strong>Incluye PDF</strong> instructivo de apoyo.</p>
+                    </div>
+                    <div class="price-box">
+                        <div class="total">Valor Total: $99.990</div>
+                        <div class="reserve">¡Separa hoy con solo $19.990!</div>
+                    </div>
+                    <a href="#inscripcion" class="btn btn-orange">Quiero apartar mi cupo</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="inscripcion">
+        <h2>Inscríbete en 4 pasos sencillos</h2>
+        <p class="text-center" style="margin-bottom: 40px; font-size: 1.1rem;">Recuerda: Los grupos son de máximo 15 personas. <strong>Único medio de pago oficial: Nequi.</strong></p>
+        
+        <div class="steps-container">
+            <div class="step-box">
+                <div class="step-number">1</div>
+                <h3>Escoge tu curso</h3>
+                <p>Revisa los temarios arriba y elige la habilidad que quieres dominar.</p>
+            </div>
+            
+            <div class="step-box highlight-step">
+                <div class="step-number">2</div>
+                <h3>Paga por Nequi</h3>
+                <p>Transfiere $19.990 (para separar) o $99.990 (pago total) a nuestra línea *exclusiva de pagos*.</p>
+                <span class="number-block"><i class="fa-solid fa-mobile-screen"></i> 314 634 8110</span>
+                <p style="font-size: 0.85rem; color: #555;">(Solo para realizar el pago)</p>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-number">3</div>
+                <h3>Envía el comprobante</h3>
+                <p>Mándanos la captura de pantalla de tu transferencia a nuestro *WhatsApp de Atención*.</p>
+                <span class="number-block" style="color: var(--wa-green);"><i class="fa-brands fa-whatsapp"></i> 300 416 0407</span>
+            </div>
+            
+            <div class="step-box">
+                <div class="step-number">4</div>
+                <h3>¡Cupo Confirmado!</h3>
+                <p>Aseguramos tu lugar y te enviamos la ubicación exacta en Cartagena para tu jornada.</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            <a href="https://wa.me/573004160407?text=Hola,%20ya%20realicé%20mi%20pago%20por%20Nequi.%20Aquí%20envío%20mi%20comprobante." target="_blank" class="btn btn-green"><i class="fa-brands fa-whatsapp"></i> Ya pagué (Enviar Comprobante)</a>
+            <a href="https://wa.me/573004160407?text=Hola,%20quiero%20separar%20mi%20cupo%20con%2019.990%20para%20un%20curso." target="_blank" class="btn btn-outline" style="border-color: var(--primary-blue); color: var(--primary-blue);"><i class="fa-solid fa-calendar-check"></i> Quiero separar mi cupo</a>
+        </div>
+    </section>
+
+    <section id="beneficios" class="bg-light text-center">
+        <h2>¿Por qué elegir FORMACIÓN INTEGRAL?</h2>
+        <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 40px;">
+            <div style="max-width: 250px;">
+                <i class="fa-solid fa-user-graduate" style="font-size: 3rem; color: var(--accent-orange); margin-bottom: 15px;"></i>
+                <h4>Sin Experiencia Previa</h4>
+                <p>Te enseñamos desde absoluto cero, paso a paso.</p>
+            </div>
+            <div style="max-width: 250px;">
+                <i class="fa-solid fa-briefcase" style="font-size: 3rem; color: var(--accent-orange); margin-bottom: 15px;"></i>
+                <h4>Salida Laboral</h4>
+                <p>Habilidades altamente demandadas por empresas hoy.</p>
+            </div>
+            <div style="max-width: 250px;">
+                <i class="fa-solid fa-chalkboard-user" style="font-size: 3rem; color: var(--accent-orange); margin-bottom: 15px;"></i>
+                <h4>Atención Personalizada</h4>
+                <p>Máximo 15 estudiantes por grupo para garantizar tu aprendizaje.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" style="max-width: 800px; margin: auto;">
+        <h2>Preguntas Frecuentes</h2>
+        
+        <details>
+            <summary>¿Dónde se dictan los cursos?</summary>
+            <div class="faq-content">Nuestras capacitaciones presenciales se realizan en la ciudad de <strong>Cartagena, Bolívar</strong>. Una vez confirmado tu cupo, te enviaremos la ubicación exacta de nuestras instalaciones.</div>
+        </details>
+
+        <details>
+            <summary>¿Cuánto dura el curso y en qué horario?</summary>
+            <div class="faq-content">Bajo nuestra metodología intensiva, aprendes todo en <strong>un solo día</strong>. Llegarás por la mañana y al finalizar la jornada habrás adquirido el conocimiento práctico.</div>
+        </details>
+        
+        <details>
+            <summary>¿Cómo funciona la separación de cupo por $19.990?</summary>
+            <div class="faq-content">Debido a que nuestros grupos son muy pequeños (máx. 15 personas), los cupos se agotan rápido. Puedes transferir hoy <strong>$19.990</strong> para garantizar tu silla, y pagas el excedente el día del curso.</div>
+        </details>
+        
+        <details>
+            <summary>¿A qué número pago y a cuál envío el comprobante?</summary>
+            <div class="faq-content">
+                1. <strong>Pagos:</strong> Exclusivamente por Nequi al <strong>314 634 8110</strong>.<br>
+                2. <strong>Comprobantes y Dudas:</strong> Exclusivamente al WhatsApp <strong>300 416 0407</strong>.<br>
+                <em>(Por favor no envíes comprobantes al número de Nequi).</em>
+            </div>
+        </details>
+        
+        <details>
+            <summary>¿Los cursos son teóricos o prácticos?</summary>
+            <div class="faq-content"><strong>100% Prácticos.</strong> Creemos en "aprender haciendo". La mayor parte de la jornada estarás ejecutando acciones reales, usando herramientas o simulando escenarios laborales.</div>
+        </details>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3 style="color: white; margin-bottom: 15px;">FORMACIÓN INTEGRAL</h3>
+                <p>Capacitación rápida, económica y directa al grano para mejorar tus oportunidades hoy mismo.</p>
+            </div>
+            <div>
+                <h4 style="color: var(--accent-orange); margin-bottom: 15px;">Contacto y Ubicación</h4>
+                <p><i class="fa-solid fa-location-dot"></i> <strong>Sede:</strong> Cartagena, Bolívar, Colombia</p>
+                <p><i class="fa-brands fa-whatsapp"></i> <strong>Atención WA:</strong> 300 416 0407</p>
+                <p><i class="fa-solid fa-mobile-screen"></i> <strong>Pago Nequi:</strong> 314 634 8110</p>
+            </div>
+            <div>
+                <h4 style="color: var(--accent-orange); margin-bottom: 15px;">Cursos</h4>
+                <p>Primeros Auxilios<br>Técnico en Refrigeración<br>Sistema POS<br>Atención al Cliente</p>
+            </div>
+        </div>
+        <hr>
+        <p><em>Aviso importante: Los cupos solo se confirman una vez enviado el comprobante de pago al WhatsApp 300 416 0407. Promoción de $19.990 sujeta a disponibilidad de las 15 sillas por grupo.</em></p>
+        <p style="margin-top: 15px; font-size: 0.8rem;">&copy; 2026 FORMACIÓN INTEGRAL. Todos los derechos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/573004160407?text=Hola,%20tengo%20una%20duda%20sobre%20los%20cursos." class="float-wa" target="_blank" title="Chatea con nosotros">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div id="social-toast" class="toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <div id="toast-text">Alguien acaba de separar su cupo.</div>
+    </div>
+
+    <script>
+        // 1. Menú Móvil
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            document.getElementById('nav-links').classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-links').classList.remove('active');
+            });
+        });
+
+        // 2. Countdown Timer (30 minutos que se reinician)
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    timer = duration; // Reinicia el contador automáticamente
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            // Iniciar contador de 30 minutos
+            let thirtyMinutes = 60 * 30;
+            let display = document.querySelector('#countdown');
+            startTimer(thirtyMinutes, display);
+
+            // 3. Lógica de Social Proof (Simulador de compras)
+            const names = ["Carlos", "María", "Juan", "Andrea", "Luis", "Diana", "Jorge", "Laura"];
+            const courses = ["Primeros Auxilios", "Refrigeración", "Sistema POS", "Atención al Cliente"];
+            const toast = document.getElementById("social-toast");
+            const toastText = document.getElementById("toast-text");
+
+            function showToast() {
+                let randomName = names[Math.floor(Math.random() * names.length)];
+                let randomCourse = courses[Math.floor(Math.random() * courses.length)];
+                
+                toastText.innerHTML = `<strong>${randomName}</strong> desde Cartagena acaba de separar su cupo para <strong>${randomCourse}</strong>. ¡Quedan pocos lugares!`;
+                toast.classList.add("show");
+
+                // Ocultar después de 4 segundos
+                setTimeout(() => {
+                    toast.classList.remove("show");
+                }, 4000);
+            }
+
+            // Mostrar la primera notificación a los 10 segundos
+            setTimeout(() => {
+                showToast();
+                // Luego mostrar una nueva notificación aleatoriamente cada 20 a 45 segundos
+                setInterval(showToast, Math.floor(Math.random() * (45000 - 20000 + 1) + 20000));
+            }, 10000);
+        };
+    </script>
+</body>
+</html>
